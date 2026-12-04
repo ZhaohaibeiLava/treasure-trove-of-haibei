@@ -31,7 +31,7 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 收录6500个汉字、20个中文标点，另含半角空格。试字区对字库外字符保持真实提示；英文、数字与常见英文标点按全站规则使用Times New Roman，不报作海贝字体缺字。来源署名、制作记录和使用说明保留在下载 ZIP 与 `assets/fonts/FONT-NOTICE.txt` 中。
 
-页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。CSS/JS 引用使用 `?typography=unified` 缓存键，manifest 和覆盖数据以 `cache: no-cache` 读取。
+页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。共享CSS与渐变资源使用 `?collection=colours` 缓存键，字体交互JS继续使用 `?typography=unified`；manifest 和覆盖数据以 `cache: no-cache` 读取。
 
 ## 本项目网页排版
 
