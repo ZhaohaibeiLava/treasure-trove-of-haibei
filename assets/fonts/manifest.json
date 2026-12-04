@@ -1,111 +1,43 @@
 {
-  "schemaVersion": 1,
   "name": "海贝字体",
-  "englishName": "Haibei Font",
-  "defaultVersion": "v0.6",
-  "updatedAt": "2026-12-04",
-  "description": "来源字形描摹与部件补绘研究试样。",
-  "source": {
-    "name": "画弦听雪围炉煮茶",
-    "attribution": "奶布儿字作（来源平台署名）",
-    "url": "https://www.fonts.net.cn/font-45096237161.html"
-  },
+  "family": "HaibeiFont",
+  "ttf": "HaibeiFont.ttf",
+  "webfont": "HaibeiFont.woff",
+  "zip": "HaibeiFont.zip",
+  "coverage": "coverage.json",
+  "webfontFormat": "woff",
+  "metadata": "metadata.json",
   "notice": "FONT-NOTICE.txt",
-  "rightsNote": "不声明原创、开放授权、商用或再分发许可；命名与打包不改变来源权利状态。",
-  "versions": {
-    "v0.6": {
-      "name": "海贝字体",
-      "version": "v0.6",
-      "family": "HaibeiFontV06",
-      "ttf": "HaibeiFont.ttf",
-      "ttfBytes": 10128704,
-      "webfont": "HaibeiFont-v0.6.woff",
-      "webfontFormat": "woff",
-      "zip": "HaibeiFont.zip",
-      "coverage": "coverage-v0.6.json",
-      "metadata": "metadata-v0.6.json",
-      "notice": "FONT-NOTICE-v0.6.txt",
-      "hanziCount": 6500,
-      "punctuationCount": 20,
-      "characterCount": 6520,
-      "encodedCharacterCount": 6521,
-      "level1Count": 3500,
-      "level2Count": 3000,
-      "composedCount": 149,
-      "postScriptName": "HaibeiFont-v06-Regular",
-      "files": {
-        "HaibeiFont-v0.6.woff": {
-          "sha256": "5aba35e00f0ff3ef9f6d670c600a6556268abe1aeeb541f92bb17a0b6a8731c2",
-          "bytes": 5264804
-        },
-        "coverage-v0.6.json": {
-          "sha256": "e447396af06d1a0c64a075d3cb5f9cc9b6c87507b2a71d0bf5a3b2c43cef555e",
-          "bytes": 217145
-        },
-        "metadata-v0.6.json": {
-          "sha256": "f6ad6c4baf5344a6d53ed4d1d1122390e523b3b9e70f42f105573770b534515c",
-          "bytes": 2310
-        },
-        "FONT-NOTICE-v0.6.txt": {
-          "sha256": "f9b220c195fc886108adc1ef51b97d01cda7530618c2ff4bfce4e84d9ff2828f",
-          "bytes": 639
-        },
-        "HaibeiFont.ttf": {
-          "sha256": "75f88e7393533532a7148f9b74f36654905e01e347fb4ac2b47ce229e8ce07d3",
-          "bytes": 10128704
-        },
-        "HaibeiFont.zip": {
-          "sha256": "c6c75c7bbb327b60c5c4771310b7c79347439e5f21e41ac24792cfa0502a75b6",
-          "bytes": 5282227
-        }
-      }
+  "hanziCount": 6500,
+  "punctuationCount": 20,
+  "characterCount": 6520,
+  "encodedCharacterCount": 6521,
+  "ttfBytes": 10128704,
+  "zipBytes": 5282227,
+  "files": {
+    "FONT-NOTICE.txt": {
+      "sha256": "f9b220c195fc886108adc1ef51b97d01cda7530618c2ff4bfce4e84d9ff2828f",
+      "bytes": 639
     },
-    "v0.5.1": {
-      "name": "海贝字体",
-      "version": "v0.5.1",
-      "family": "HaibeiFontV051",
-      "ttf": "HaibeiFont-v0.5.1.ttf",
-      "ttfBytes": 5150172,
-      "webfont": "HaibeiFont-v0.5.1.woff",
-      "webfontFormat": "woff",
-      "zip": "HaibeiFont-v0.5.1.zip",
-      "coverage": "coverage-v0.5.1.json",
-      "metadata": "metadata-v0.5.1.json",
-      "notice": "FONT-NOTICE-v0.5.1.txt",
-      "hanziCount": 3503,
-      "punctuationCount": 20,
-      "characterCount": 3523,
-      "encodedCharacterCount": 3524,
-      "level1Count": 3500,
-      "level2Count": 3,
-      "composedCount": 0,
-      "postScriptName": "HaibeiFont-v051-Regular",
-      "files": {
-        "HaibeiFont-v0.5.1.ttf": {
-          "sha256": "40d434c52ed852679a70a4bc6ad6df35d6cfa4ed07db7d1e9268aefbb3aee8b7",
-          "bytes": 5150172
-        },
-        "HaibeiFont-v0.5.1.woff": {
-          "sha256": "ab32bdd2a992b709380ca77392e9c27c165fd3bbe22719723999ad8b6dbd61d0",
-          "bytes": 2683172
-        },
-        "HaibeiFont-v0.5.1.zip": {
-          "sha256": "590345895ce7602a1694b39150cfe52e0ac86ad90ab39214bdc726788e29a4d1",
-          "bytes": 2694846
-        },
-        "coverage-v0.5.1.json": {
-          "sha256": "06553564796caf95f35a95dc0958d17c456d36892759a03d668bc99948fac332",
-          "bytes": 116593
-        },
-        "metadata-v0.5.1.json": {
-          "sha256": "a51b47d4a0bd44b81df98cd4f7cdbf892a2359fc82de6644ad50962c38c71005",
-          "bytes": 2323
-        },
-        "FONT-NOTICE-v0.5.1.txt": {
-          "sha256": "cbeddcf0a0f86dbbcf73f8739d0cda0182380c4970b6560f8e273d3906b49aca",
-          "bytes": 641
-        }
-      }
+    "HaibeiFont.ttf": {
+      "sha256": "75f88e7393533532a7148f9b74f36654905e01e347fb4ac2b47ce229e8ce07d3",
+      "bytes": 10128704
+    },
+    "HaibeiFont.woff": {
+      "sha256": "5aba35e00f0ff3ef9f6d670c600a6556268abe1aeeb541f92bb17a0b6a8731c2",
+      "bytes": 5264804
+    },
+    "HaibeiFont.zip": {
+      "sha256": "c6c75c7bbb327b60c5c4771310b7c79347439e5f21e41ac24792cfa0502a75b6",
+      "bytes": 5282227
+    },
+    "coverage.json": {
+      "sha256": "b5cf875a88672f99d160ba3f42a459a7686c4cc2a5f32c2a09fe5271437467b5",
+      "bytes": 71782
+    },
+    "metadata.json": {
+      "sha256": "806aa7b1994de14cd85b00bd131bb855bca678836b06dd67fbfe32c266ca18dd",
+      "bytes": 1408
     }
   }
 }

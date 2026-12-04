@@ -1,0 +1,54 @@
+{
+  "name": "海贝字体",
+  "family": "HaibeiFont",
+  "internalFamily": "海贝字体",
+  "hanziCount": 6500,
+  "punctuationCount": 20,
+  "characterCount": 6520,
+  "containsSpace": true,
+  "files": {
+    "ttf": {
+      "path": "HaibeiFont.ttf",
+      "sha256": "75f88e7393533532a7148f9b74f36654905e01e347fb4ac2b47ce229e8ce07d3",
+      "bytes": 10128704
+    },
+    "webfont": {
+      "path": "HaibeiFont.woff",
+      "sha256": "5aba35e00f0ff3ef9f6d670c600a6556268abe1aeeb541f92bb17a0b6a8731c2",
+      "bytes": 5264804
+    },
+    "zip": {
+      "path": "HaibeiFont.zip",
+      "sha256": "c6c75c7bbb327b60c5c4771310b7c79347439e5f21e41ac24792cfa0502a75b6",
+      "bytes": 5282227
+    },
+    "coverage": {
+      "path": "coverage.json",
+      "sha256": "b5cf875a88672f99d160ba3f42a459a7686c4cc2a5f32c2a09fe5271437467b5",
+      "bytes": 71782
+    }
+  },
+  "validation": {
+    "cmapIdentical": true,
+    "glyphOrderIdentical": true,
+    "allOutlinesIdentical": true,
+    "allGlyphInstructionsIdentical": true,
+    "horizontalMetricsIdentical": true,
+    "verticalMetricsIdentical": true,
+    "allNonNameNonHeadTablesIdentical": true,
+    "tableChecks": {
+      "hhea": true,
+      "maxp": true,
+      "OS/2": true,
+      "hmtx": true,
+      "cmap": true,
+      "loca": true,
+      "glyf": true,
+      "post": true,
+      "ltag": true,
+      "vhea": true,
+      "vmtx": true
+    },
+    "glyphsChecked": 6522
+  }
+}
