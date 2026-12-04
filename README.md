@@ -38,3 +38,15 @@ python3 -m http.server 8766 --bind 127.0.0.1
 ## 后续收录
 
 新增字体、小工具或其他作品时，先建立真实作品页面与资源，再加入首页和导航；不预先显示不可用入口。
+
+## 网站地图与规范网址
+
+网站地图为 `https://zhaohaibeilava.github.io/treasure-trove-of-haibei/sitemap.xml`，只列出当前公开的首页与海贝字体页。两页的自指 canonical 与网站地图保持同样的 HTTPS 域名、项目子路径及结尾斜杠，不另列 `index.html`、下载文件或查询参数网址。
+
+新增实际公开的作品页面后，将其规范网址加入 `sitemap.xml` 并添加对应自指 canonical。`lastmod` 只在页面内容真实更新时填写实际日期，不随无关发布改动，不添加推测的 `priority` 或 `changefreq`。
+
+此站是 GitHub Pages 项目子目录站。项目内的 `robots.txt` 不具有域名根目录的爬虫控制作用，因此不创建该文件，也不改用户的 GitHub 根站。Google Search Console 验证仅使用 Google 实际提供的验证信息；验证及提交结果需在平台确认后记录，不预先声称成功。
+
+## Google 网站验证
+
+首页 `<head>` 中的 `google-site-verification` 标签用于本项目的 Search Console 所有权验证。后续调整页面时继续保留；不要在清理可见页面内容时删除。验证与索引提交结果记录在本地发布档案中，不把 Google 账号资料写入公开网站。
