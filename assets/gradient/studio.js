@@ -22,7 +22,8 @@
     node.lang = 'en';
     return node;
   };
-  const label = (item, name = false) => item?.[name ? 'nameZh' : 'labelZh'] || item?.[name ? 'name' : 'label'] || '';
+  const label = (item, name = false) => !name && item?.id === 'token' ? '工作室推荐'
+    : item?.[name ? 'nameZh' : 'labelZh'] || item?.[name ? 'name' : 'label'] || '';
   const colorByHex = new Map(data.colors.map(color => [C.hex(color.hex), color]));
   const styleById = new Map(data.styles.map(style => [style.id, style]));
   const groupById = new Map(data.groups.map(group => [group.id, group]));
@@ -34,16 +35,19 @@
   let state = C.design({colors: (params.get('colors') || '').split('-'), midpoint: params.get('midpoint') ?? 50}) || defaultDesign();
   const initialAngle = Number(params.get('angle') ?? 90);
   let angle = Number.isFinite(initialAngle) ? Math.round(Math.max(0, Math.min(360, initialAngle))) : 90;
-  let previewKind = params.get('view') === 'dress' ? 'dress' : 'card';
+  const modelConfigs = {
+    dress: {label: '连衣裙', filename: 'Dress', sourcePath: 'model.jpg', maskPath: 'model-mask.png', width: 1024, height: 1535, gradientY: [238, 1465], description: '从领口到裙摆'},
+    bag: {label: '包袋', filename: 'Bag', sourcePath: 'bag-model.webp', maskPath: 'bag-mask.svg', width: 900, height: 1125, gradientY: [170, 970], description: '从包身上方到底部'}
+  };
+  const isObjectView = kind => Object.hasOwn(modelConfigs, kind);
+  const models = new Map(Object.entries(modelConfigs).map(([kind, config]) => [kind, {config, promise: null, preview: null, full: null, error: false}]));
+  let previewKind = isObjectView(params.get('view')) ? params.get('view') : 'card';
   let activeStop = 0;
   let family = data.groups[0].id;
   let presetStyle = 'all';
   let frame = 0;
-  let modelPromise;
-  let previewPixels;
-  let fullPixels;
-  let modelFailed = false;
-  const effectiveAngle = () => previewKind === 'dress' ? 180 : angle;
+  let exportBusy = false;
+  const effectiveAngle = () => isObjectView(previewKind) ? 180 : angle;
   const names = () => state.colors.length === 2 ? ['起点', '终点'] : ['起点', '中段', '终点'];
   const matches = (preset, value = state) => preset.colors.length === value.colors.length
     && (value.colors.length === 2 || value.midpoint === 50)
@@ -106,8 +110,8 @@
     $('gradient-balance').value = String(state.midpoint);
     $('gradient-balance-value').textContent = `${state.midpoint}%`;
     $('gradient-angle').value = String(effectiveAngle());
-    $('gradient-angle').disabled = previewKind === 'dress';
-    $('gradient-angle-value').textContent = `${effectiveAngle()}°${previewKind === 'dress' ? ' · 由上至下' : ''}`;
+    $('gradient-angle').disabled = isObjectView(previewKind);
+    $('gradient-angle-value').textContent = `${effectiveAngle()}°${isObjectView(previewKind) ? ' · 由上至下' : ''}`;
     document.querySelectorAll('[name="gradient-count"]').forEach(radio => { radio.checked = Number(radio.value) === state.colors.length; });
     document.querySelectorAll('button[data-preview-kind]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.previewKind === previewKind)));
     $('gradient-stage').dataset.previewKind = previewKind;
@@ -121,12 +125,14 @@
     });
     $('gradient-name').textContent = currentName();
     $('gradient-stop-caption').textContent = caption();
-    canvas.setAttribute('aria-label', previewKind === 'dress'
-      ? `连衣裙渐变效果示意，从领口到裙摆：${caption()}。`
+    const model = models.get(previewKind);
+    canvas.setAttribute('aria-label', model
+      ? `${model.config.label}渐变效果示意，${model.config.description}：${caption()}。`
       : `${state.colors.length} 色渐变色卡：${caption()}，方向 ${angle} 度。`);
+    canvas.setAttribute('aria-busy', String(Boolean(model && !model.preview && !model.error)));
     $('gradient-css').value = `background: ${C.cssGradient(state, effectiveAngle())};`;
     $('gradient-share-link').value = shareUrl();
-    $('gradient-export').disabled = previewKind === 'dress' && !previewPixels;
+    $('gradient-export').disabled = exportBusy || Boolean(model && !model.preview);
   }
 
   function linearGradient(ctx, x, y, width, height, value, degrees) {
@@ -171,7 +177,7 @@
     ctx.fillText(`${degrees}°${value.colors.length === 3 ? `  /  ${value.midpoint}%` : ''}`, 1148, 851);
     ctx.textAlign = 'left';
   }
-  function paintDress(target, pixels, value) {
+  function paintModel(target, pixels, value) {
     target.width = pixels.width;
     target.height = pixels.height;
     const ctx = target.getContext('2d');
@@ -180,16 +186,21 @@
   }
   function draw() {
     if (previewKind === 'card') paintCard(canvas, state, angle);
-    else if (previewPixels) paintDress(canvas, previewPixels, state);
     else {
+      const model = models.get(previewKind);
+      if (model?.preview) {
+        paintModel(canvas, model.preview, state);
+        return;
+      }
       canvas.width = 512;
-      canvas.height = 768;
+      canvas.height = model?.config.width ? Math.round(512 * model.config.height / model.config.width) : 512;
       context.fillStyle = '#EFEFE8';
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.fillStyle = '#64737B';
       context.font = '20px "HaibeiFont", "Times New Roman", serif';
       context.textAlign = 'center';
-      context.fillText(modelFailed ? '预览暂未加载，请重新选择连衣裙' : '正在准备连衣裙预览…', canvas.width / 2, canvas.height / 2);
+      const name = model?.config.label || '物件';
+      context.fillText(model?.error ? `预览暂未加载，请重新选择${name}` : `正在准备${name}预览…`, canvas.width / 2, canvas.height / 2);
       context.textAlign = 'left';
     }
   }
@@ -205,7 +216,7 @@
       img.src = new URL(path, assetBase).href;
     });
   }
-  function pixelData(baseImage, maskImage, width) {
+  function pixelData(baseImage, maskImage, width, config) {
     const height = Math.round(baseImage.naturalHeight * width / baseImage.naturalWidth);
     const offscreen = document.createElement('canvas');
     offscreen.width = width;
@@ -216,30 +227,38 @@
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(maskImage, 0, 0, width, height);
     const mask = ctx.getImageData(0, 0, width, height).data;
-    return {base, mask, width, height, range: [238, 1465].map(y => y * height / 1535)};
+    return {base, mask, width, height, range: config.gradientY.map(y => y * height / config.height)};
   }
-  async function ensureModel() {
-    if (previewPixels) return;
-    if (modelPromise) return modelPromise;
-    modelFailed = false;
-    modelPromise = Promise.all([image('model.jpg'), image('model-mask.png')]).then(([base, mask]) => {
-      if (base.naturalWidth !== 1024 || base.naturalHeight !== 1535 || mask.naturalWidth !== 1024 || mask.naturalHeight !== 1535) throw new Error('Unexpected preview image dimensions');
-      previewPixels = pixelData(base, mask, 512);
-      fullPixels = pixelData(base, mask, 1024);
-      if (previewKind === 'dress') {
+  async function ensureModel(kind) {
+    const model = models.get(kind);
+    if (!model || model.preview) return;
+    if (model.promise) return model.promise;
+    const {config} = model;
+    model.error = false;
+    if (previewKind === kind) syncSelection();
+    model.promise = Promise.resolve().then(() => {
+      if (!(config.width > 0 && config.height > 0) || !Array.isArray(config.gradientY) || config.gradientY.length !== 2
+        || config.gradientY.some(y => !Number.isFinite(y)) || config.gradientY[0] >= config.gradientY[1]) throw new Error('Preview configuration unavailable');
+      return Promise.all([image(config.sourcePath), image(config.maskPath)]);
+    }).then(([base, mask]) => {
+      if (base.naturalWidth !== config.width || base.naturalHeight !== config.height || mask.naturalWidth !== config.width || mask.naturalHeight !== config.height) throw new Error('Unexpected preview image dimensions');
+      model.preview = pixelData(base, mask, Math.min(512, config.width), config);
+      model.full = pixelData(base, mask, config.width, config);
+      if (previewKind === kind) {
         syncSelection();
         scheduleDraw();
-        status('连衣裙预览已就绪。你仍可继续调整每个颜色。');
+        status(`${config.label}预览已就绪。你仍可继续调整每个颜色。`);
       }
     }).catch(() => {
-      modelFailed = true;
-      modelPromise = undefined;
-      if (previewKind === 'dress') {
+      model.error = true;
+      model.promise = null;
+      if (previewKind === kind) {
+        syncSelection();
         scheduleDraw();
-        status('连衣裙预览暂时无法加载。可重新选择连衣裙重试，或切换色卡继续调色和导出。');
+        status(`${config.label}预览暂时无法加载。可重新选择${config.label}重试，或切换色卡继续调色和导出。`);
       }
     });
-    return modelPromise;
+    return model.promise;
   }
 
   function update(value, message = '配色已更新。可以继续调整，也可以带走这组颜色。') {
@@ -351,7 +370,7 @@
     if (!source?.url) return null;
     let url;
     try { url = new URL(source.url); } catch { return null; }
-    if (url.protocol !== 'https:') return null;
+    if (url.protocol !== 'https:' || /tokenfashion/i.test(url.hostname)) return null;
     const anchor = create('a', '', text || source.titleZh || source.title || url.hostname);
     anchor.href = url.href;
     anchor.target = '_blank';
@@ -373,7 +392,8 @@
     };
     data.sources.forEach(source => {
       const item = create('div', 'gradient-source');
-      item.append(externalLink(source) || create('span', '', source.titleZh || source.title));
+      const title = {'token-atelier': '色彩工作室 · 整理配色', 'token-earth': '大地与美拉德配色'}[source.id] || source.titleZh || source.title;
+      item.append(externalLink(source, title) || create('span', '', title));
       if (notes[source.id]) item.append(create('p', '', notes[source.id]));
       container.append(item);
     });
@@ -460,34 +480,38 @@
     }
   }
   async function exportPreview() {
+    if (exportBusy) return;
     const exportKind = previewKind;
+    const model = models.get(exportKind);
     const value = {colors: [...state.colors], midpoint: state.midpoint};
     const exportAngle = angle;
     const button = $('gradient-export');
+    exportBusy = true;
     button.disabled = true;
     try {
-      if (exportKind === 'dress') {
-        await ensureModel();
-        if (!fullPixels) throw new Error('Preview not ready');
+      if (model) {
+        await ensureModel(exportKind);
+        if (!model.full) throw new Error('Preview not ready');
       }
       const output = document.createElement('canvas');
-      if (exportKind === 'dress') paintDress(output, fullPixels, value);
+      if (model) paintModel(output, model.full, value);
       else paintCard(output, value, exportAngle);
       const blob = await new Promise(resolve => output.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('PNG unavailable');
       const href = URL.createObjectURL(blob);
       const anchor = create('a');
       anchor.href = href;
-      anchor.download = `Haibei-${exportKind === 'dress' ? 'Dress' : 'Gradient'}-${value.colors.map(color => color.slice(1)).join('-')}.png`;
+      anchor.download = `Haibei-${model?.config.filename || 'Gradient'}-${value.colors.map(color => color.slice(1)).join('-')}.png`;
       document.body.append(anchor);
       anchor.click();
       anchor.remove();
       setTimeout(() => URL.revokeObjectURL(href), 10000);
-      status(exportKind === 'dress' ? '已生成连衣裙预览 PNG。' : '已生成渐变色卡 PNG，可用于自己的设计。');
+      status(model ? `已生成${model.config.label}预览 PNG。` : '已生成渐变色卡 PNG，可用于自己的设计。');
     } catch {
       status('图片未能导出。配色仍保留在页面中，你可以复制 CSS 或配色链接。');
     } finally {
-      button.disabled = previewKind === 'dress' && !previewPixels;
+      exportBusy = false;
+      syncSelection();
     }
   }
 
@@ -520,14 +544,15 @@
       if (preset) update({colors: preset.colors, midpoint: 50}, '已应用这套渐变，每个颜色仍可继续调整。');
     }
     const kind = event.target.closest('button[data-preview-kind]');
-    if (kind && ['card', 'dress'].includes(kind.dataset.previewKind)) {
+    if (kind && (kind.dataset.previewKind === 'card' || isObjectView(kind.dataset.previewKind))) {
       previewKind = kind.dataset.previewKind;
       syncSelection();
       syncUrl();
       scheduleDraw();
-      if (previewKind === 'dress') {
-        status(previewPixels ? '连衣裙预览固定由上至下，保留原图的明暗纹理。' : '正在准备连衣裙预览…');
-        ensureModel();
+      const model = models.get(previewKind);
+      if (model) {
+        status(model.preview ? `${model.config.label}预览固定由上至下，保留原图的明暗纹理。` : `正在准备${model.config.label}预览…`);
+        ensureModel(previewKind);
       } else status('当前为独立色卡，可调整方向并导出图片或 CSS。');
     }
   });
@@ -547,7 +572,7 @@
   $('gradient-balance').addEventListener('input', event => update({...state, midpoint: Number(event.target.value)}));
   $('gradient-angle').addEventListener('input', event => {
     const next = Number(event.target.value);
-    if (!Number.isFinite(next) || previewKind === 'dress') return;
+    if (!Number.isFinite(next) || isObjectView(previewKind)) return;
     angle = Math.round(Math.max(0, Math.min(360, next)));
     syncSelection();
     syncUrl();
@@ -592,7 +617,7 @@
   syncSelection();
   syncUrl();
   scheduleDraw();
-  status(previewKind === 'dress' ? '正在准备连衣裙预览…' : '从一套渐变开始，也可以逐个挑选自己的颜色。');
-  if (previewKind === 'dress') ensureModel();
+  status(isObjectView(previewKind) ? `正在准备${modelConfigs[previewKind].label}预览…` : '从一套渐变开始，也可以逐个挑选自己的颜色。');
+  if (isObjectView(previewKind)) ensureModel(previewKind);
   document.fonts?.ready.then(scheduleDraw);
 })();

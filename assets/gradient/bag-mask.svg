@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
+  <title>Leather coverage for the quilted foldover bag concept</title>
+  <defs>
+    <mask id="leather" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1125" style="mask-type:luminance">
+      <path fill="white" d="M130 184 C133 174 146 171 165 177 L258 179 C257 165 266 161 284 164 C400 179 522 169 607 156 C625 150 640 155 639 168 C638 178 627 184 615 186 C609 197 618 205 635 208 L709 214 C737 215 751 229 764 252 L822 344 C828 354 825 361 814 365 L777 373 L790 400 L752 412 C757 432 769 479 780 500 C789 538 800 578 810 603 C818 641 831 689 838 727 C846 768 856 811 859 838 C863 853 862 862 855 869 C847 883 824 887 798 893 L277 970 C254 974 237 969 214 958 L94 896 C77 888 66 873 70 854 L78 823 L89 700 L99 492 C104 396 112 298 127 223 Z"/>
+      <!-- Cut out the metal frame, retaining the leather visible inside it. -->
+      <path fill="black" fill-rule="evenodd" d="M504 307 L565 309 Q572 310 574 321 L588 398 Q591 408 580 411 L530 414 Q523 414 520 403 L505 322 Z M523 328 L554 330 L568 385 L538 389 Z"/>
+      <!-- Individual chain links stay metallic; the leather between them is coloured. -->
+      <g fill="none" stroke="black" stroke-linecap="round">
+        <ellipse cx="611" cy="393" rx="9" ry="17" stroke-width="8" transform="rotate(12 611 393)"/>
+        <ellipse cx="616" cy="420" rx="7" ry="13" stroke-width="7" transform="rotate(-20 616 420)"/>
+        <ellipse cx="625" cy="444" rx="7" ry="13" stroke-width="7" transform="rotate(-15 625 444)"/>
+        <path d="M631 458 Q638 459 639 471 L642 489" stroke-width="16"/>
+        <ellipse cx="645" cy="520" rx="43" ry="35" stroke-width="13" transform="rotate(8 645 520)"/>
+        <path d="M645 534 L650 561" stroke-width="18"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="900" height="1125" fill="white" mask="url(#leather)"/>
+</svg>

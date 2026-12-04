@@ -6,17 +6,18 @@
 .gradient-title>.text-link { margin-bottom:5px }
 .gradient-workspace { display:grid; grid-template-columns:1.08fr 1fr; border:1px solid var(--line); background:var(--surface) }
 .gradient-preview-panel { padding:26px; border-right:1px solid var(--line); min-width:0 }
-.gradient-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px }
+.gradient-preview-heading { display:flex; flex-direction:column; align-items:stretch; gap:12px; margin-bottom:20px }
 .gradient-preview-heading .eyebrow { margin:0; font-size:9px; letter-spacing:1.7px }
-.gradient-view-switch { display:flex; border-bottom:1px solid var(--line); gap:16px }
-.gradient-view-switch button { border:0; background:transparent; color:var(--muted); padding:5px 0; font-size:12px; position:relative; white-space:nowrap }
+.gradient-view-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid var(--line); gap:0 }
+.gradient-view-switch button { border:0; background:transparent; color:var(--muted); padding:8px 4px; min-height:39px; font-size:12px; position:relative; white-space:nowrap }
 .gradient-view-switch button>span { font-size:11px; margin-left:4px }
 .gradient-view-switch button[aria-pressed=true] { color:var(--ink) }
 .gradient-view-switch button[aria-pressed=true]:after { content:""; height:1px; background:var(--blue); position:absolute; bottom:-1px; left:0; right:0 }
 .gradient-figure { margin:0 }
 .gradient-stage { display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; background:#f2f0e9; overflow:hidden; border:1px solid #e2e2da }
 .gradient-stage canvas { display:block; width:100%; height:100%; object-fit:contain }
-.gradient-stage[data-preview-kind=dress] { background:#e8e3da }
+.gradient-stage[data-preview-kind=bag] { aspect-ratio:1/1; background:#ede9e1 }
+.gradient-stage[data-preview-kind=dress] { aspect-ratio:4/5; background:#e8e3da }
 .gradient-figure figcaption { margin:22px 0 24px }
 .gradient-figure h2 { font-weight:400; font-size:27px; letter-spacing:2px; line-height:1.4; margin:0 0 7px }
 .gradient-figure figcaption p { font-size:12px; color:var(--muted); margin:0; overflow-wrap:anywhere }
@@ -147,8 +148,7 @@
   .gradient-workspace { grid-template-columns:1fr 1fr }
   .gradient-preview-panel { padding:22px }
   .gradient-compose-panel { padding:25px 23px }
-  .gradient-preview-heading { flex-wrap:wrap; gap:10px }
-  .gradient-preview-heading .eyebrow { width:100% }
+  .gradient-preview-heading { gap:10px }
   .gradient-compose-heading h2 { font-size:22px }
   .gradient-colours { grid-template-columns:repeat(6,minmax(0,1fr)) }
   .gradient-presets { gap:12px }
@@ -164,9 +164,9 @@
   .gradient-title>.text-link { font-size:11px; min-height:31px }
   .gradient-workspace { grid-template-columns:1fr }
   .gradient-preview-panel { border-right:0; border-bottom:1px solid var(--line); padding:20px }
-  .gradient-preview-heading { flex-wrap:nowrap; margin-bottom:17px }
-  .gradient-preview-heading .eyebrow { width:auto; font-size:8px; letter-spacing:1.1px }
-  .gradient-view-switch { gap:13px }
+  .gradient-preview-heading { margin-bottom:17px }
+  .gradient-preview-heading .eyebrow { font-size:8px; letter-spacing:1.1px }
+  .gradient-view-switch { gap:0 }
   .gradient-view-switch button { font-size:11px }
   .gradient-view-switch button>span { font-size:10px }
   .gradient-figure figcaption { margin:17px 0 18px }
@@ -233,5 +233,5 @@
   .gradient-compose-heading h2 { font-size:22px }
   .gradient-stop-hex { font-size:11px }
   .gradient-preview-heading .eyebrow { font-size:7px; letter-spacing:.7px }
-  .gradient-view-switch { gap:10px }
+  .gradient-view-switch { gap:0 }
 }

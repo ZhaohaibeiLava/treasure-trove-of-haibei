@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="海贝的渐变色调色板：从170个颜色、44套搭配里寻找灵感，调出自己的两色或三色渐变，预览色卡与连衣裙，保存PNG或复制CSS。">
+  <meta name="description" content="海贝的渐变色调色板：从170个颜色、44套搭配里寻找灵感，调出自己的两色或三色渐变，在当前页面切换色卡、包袋与连衣裙预览，保存PNG或复制CSS。">
   <meta name="theme-color" content="#f6f4ee">
   <title>渐变色调色板 · Treasure Trove of Haibei</title>
   <link rel="canonical" href="https://zhaohaibeilava.github.io/treasure-trove-of-haibei/gradients/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/HaibeiFont.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?collection=colours">
-  <link rel="stylesheet" href="../assets/gradient/studio.css?collection=colours">
+  <link rel="stylesheet" href="../assets/gradient/studio.css?preview=objects">
   <script src="../assets/site.js?typography=unified" defer></script>
   <script src="../assets/gradient/data.js?collection=colours" defer></script>
   <script src="../assets/gradient/core.js?collection=colours" defer></script>
-  <script src="../assets/gradient/studio.js?collection=colours" defer></script>
+  <script src="../assets/gradient/studio.js?preview=objects" defer></script>
 </head>
 <body data-page="gradients">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -30,7 +30,7 @@
 
     <section class="gradient-workspace" id="gradient-workspace" aria-labelledby="compose-title">
       <div class="gradient-preview-panel">
-        <div class="gradient-preview-heading"><p class="eyebrow" lang="en">A COLOUR STUDY</p><div class="gradient-view-switch" role="group" aria-label="预览应用"><button type="button" data-preview-kind="card" aria-pressed="true">色卡 <span lang="en">Card</span></button><button type="button" data-preview-kind="dress" aria-pressed="false">连衣裙 <span lang="en">Dress</span></button></div></div>
+        <div class="gradient-preview-heading"><p class="eyebrow" lang="en">A COLOUR STUDY</p><div class="gradient-view-switch" role="group" aria-label="预览应用"><button type="button" data-preview-kind="card" aria-pressed="true">色卡 <span lang="en">Card</span></button><button type="button" data-preview-kind="bag" aria-pressed="false">包袋 <span lang="en">Bag</span></button><button type="button" data-preview-kind="dress" aria-pressed="false">连衣裙 <span lang="en">Dress</span></button></div></div>
         <figure class="gradient-figure">
           <div class="gradient-stage" id="gradient-stage" data-preview-kind="card"><canvas id="gradient-canvas" width="1200" height="900" role="img" aria-label="正在准备渐变色卡">当前浏览器不支持画布预览，仍可使用下方色号与渐变 CSS。</canvas></div>
           <figcaption><h2 id="gradient-name">藕粉葡萄</h2><p id="gradient-stop-caption">藕粉 → 藕灰紫 → 墨葡萄</p></figcaption>
@@ -89,9 +89,9 @@
       </div>
     </details>
 
-    <div class="gradient-page-foot"><p>从一张色卡，到一条裙子，<br>也留给下一个想法。</p><a class="text-link" href="https://tokenfashion-preview.zhaohaibei-lava.workers.dev/dress/custom/" target="_blank" rel="noopener">最初的 <span lang="en">TOKEN</span> 色彩工作室 <span aria-hidden="true">↗</span></a></div>
-    <details class="gradient-source-notes"><summary>色彩灵感笔记</summary><p>沿用 <span lang="en">TOKEN</span> 色彩工作室整理的色号与渐变搭配。色号来源、传统色参考和取样说明保留在这里。</p><div id="gradient-sources"></div><p>色卡是数字配色预览；连衣裙效果保留原来的光影示意，实际面料与染色会有所不同。</p></details>
-    <noscript><p class="noscript-note">调色与导出需要启用 JavaScript。你也可以先看看<a href="https://tokenfashion-preview.zhaohaibei-lava.workers.dev/dress/custom/">原色彩工作室</a>。</p></noscript>
+    <div class="gradient-page-foot"><p>从一张色卡，到包袋与连衣裙，<br>让颜色落在喜欢的物件上。</p><a class="text-link" href="#gradient-workspace">回到调色台 <span aria-hidden="true">↑</span></a></div>
+    <details class="gradient-source-notes"><summary>色彩灵感笔记</summary><p>沿用原色彩工作室整理的色号与渐变搭配。色号来源、传统色参考和取样说明保留在这里。</p><div id="gradient-sources"></div><p>色卡与物件均为数字配色预览，实际材质、光线与染色效果会有所不同。</p></details>
+    <noscript><p class="noscript-note">调色、物件预览与导出需要启用 JavaScript。</p></noscript>
   </main>
   <footer class="site-footer wrap"><p lang="en">Treasure Trove of Haibei</p><p lang="en">A little collection, growing at its own pace.</p></footer>
 </body>

@@ -9,7 +9,7 @@
 - `gradients/index.html`：渐变色调色板、色库、搭配看板与应用预览。
 - `assets/site.css`、`assets/site.js`：本地样式与交互，无第三方运行时依赖。
 - `assets/fonts/`：唯一完整字体及加载所需资源。字体内部家族名为“海贝字体”；公开下载为 `HaibeiFont.ttf` 和 `HaibeiFont.zip`，ZIP 内字体同名。
-- `assets/gradient/`：从原 TOKEN 色彩工作室复用的色彩数据、独立调色逻辑、样式与连衣裙预览资源；来源记录见该目录的 `SOURCE.md`。
+- `assets/gradient/`：从原色彩工作室复用的色彩数据、独立调色逻辑、样式与站内物件预览资源；来源记录见该目录的 `SOURCE.md`。
 - `.nojekyll`：可由 `main` 分支根目录直接发布。
 - `prepare-fonts.py`：从已核验的源归档精确生成当前完整字体的公开资源，保持 TTF 与 ZIP 下载字节不变，更新平铺 manifest 与文件校验和。源归档不修改。
 
@@ -31,7 +31,7 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 收录6500个汉字、20个中文标点，另含半角空格。试字区对字库外字符保持真实提示；英文、数字与常见英文标点按全站规则使用Times New Roman，不报作海贝字体缺字。来源署名、制作记录和使用说明保留在下载 ZIP 与 `assets/fonts/FONT-NOTICE.txt` 中。
 
-页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。共享CSS与渐变资源使用 `?collection=colours` 缓存键，字体交互JS继续使用 `?typography=unified`；manifest 和覆盖数据以 `cache: no-cache` 读取。
+页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。共享CSS与渐变数据、核心逻辑使用 `?collection=colours` 缓存键，渐变页面样式与控制器使用 `?preview=objects`，字体交互JS继续使用 `?typography=unified`；manifest 和覆盖数据以 `cache: no-cache` 读取。
 
 ## 本项目网页排版
 
@@ -41,9 +41,9 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 ## 渐变色调色板
 
-配色数据复用自原 [TOKEN 色彩工作室](https://tokenfashion-preview.zhaohaibei-lava.workers.dev/dress/custom/) 的 `catalog/dress-palettes.json`，保留170个单色、7个色系、8种风格和44套手动渐变搭配，以及原有的色值来源、图片取样估算标记与灵感推荐规则。原 TOKEN 项目与素材保持原样，不随本站修改。
+配色数据复用自原 TOKEN 色彩工作室的 `catalog/dress-palettes.json`，保留170个单色、7个色系、8种风格和44套手动渐变搭配，以及原有的色值来源、图片取样估算标记与灵感推荐规则。原项目与素材保持原样，不随本站修改。当前页面的预览与调色均留在本站，页面及无脚本提示不提供跳转 TOKEN 的入口。
 
-调色逻辑与物件分开：两色／三色选择、自定义 HEX、反转、中间色位置与方向可用于独立色卡；连衣裙模式复用原底图、透明蒙版和纵向渐变坐标，保留照片的明暗。之后适配新物件时，需要真实的对应底图、蒙版和渐变范围，不将裙装参数直接套用到其他物件。
+调色逻辑与物件分开：两色／三色选择、自定义 HEX、反转、中间色位置与方向可用于独立色卡；预览栏可在色卡、包袋与连衣裙间切换，同一组配色继续用于所选物件。连衣裙模式复用原底图、透明蒙版和纵向渐变坐标，保留照片的明暗。包袋采用900×1125的象牙白绗缝翻盖包概念渲染，另画SVG皮革蒙版，保留金属件，渐变范围为 `[170,970]`；详细来源记录在 `assets/gradient/SOURCE.md`。之后适配新物件时，应单独配置对应模型与渐变范围，不将裙装参数直接套用到其他物件。
 
 可下载预览 PNG、复制渐变 CSS，或复制配色链接。链接只保存实际设计所需的颜色、中间位置、角度与预览模式；星座、MBTI、五行等灵感回答仅保存在本页内存，不写入链接、本地存储或网络请求。推荐是可继续编辑的配色灵感。
 
