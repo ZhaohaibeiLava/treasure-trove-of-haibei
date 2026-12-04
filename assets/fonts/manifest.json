@@ -17,11 +17,11 @@
       "name": "海贝字体",
       "version": "v0.6",
       "family": "HaibeiFontV06",
-      "ttf": "HaibeiFont-v0.6.ttf",
+      "ttf": "HaibeiFont.ttf",
       "ttfBytes": 10128704,
       "webfont": "HaibeiFont-v0.6.woff",
       "webfontFormat": "woff",
-      "zip": "HaibeiFont-v0.6.zip",
+      "zip": "HaibeiFont.zip",
       "coverage": "coverage-v0.6.json",
       "metadata": "metadata-v0.6.json",
       "notice": "FONT-NOTICE-v0.6.txt",
@@ -34,29 +34,29 @@
       "composedCount": 149,
       "postScriptName": "HaibeiFont-v06-Regular",
       "files": {
-        "HaibeiFont-v0.6.ttf": {
-          "sha256": "75f88e7393533532a7148f9b74f36654905e01e347fb4ac2b47ce229e8ce07d3",
-          "bytes": 10128704
-        },
         "HaibeiFont-v0.6.woff": {
           "sha256": "5aba35e00f0ff3ef9f6d670c600a6556268abe1aeeb541f92bb17a0b6a8731c2",
           "bytes": 5264804
-        },
-        "HaibeiFont-v0.6.zip": {
-          "sha256": "b2d57fd2a48026bade233ff2aeef0c2efae52d744c7eb1705a28a5fc076b2360",
-          "bytes": 5282238
         },
         "coverage-v0.6.json": {
           "sha256": "e447396af06d1a0c64a075d3cb5f9cc9b6c87507b2a71d0bf5a3b2c43cef555e",
           "bytes": 217145
         },
         "metadata-v0.6.json": {
-          "sha256": "e16e8fea7681634d208d526323a9f9508cb99f2524f21583bf4a8f70a5408f21",
-          "bytes": 2315
+          "sha256": "f6ad6c4baf5344a6d53ed4d1d1122390e523b3b9e70f42f105573770b534515c",
+          "bytes": 2310
         },
         "FONT-NOTICE-v0.6.txt": {
           "sha256": "f9b220c195fc886108adc1ef51b97d01cda7530618c2ff4bfce4e84d9ff2828f",
           "bytes": 639
+        },
+        "HaibeiFont.ttf": {
+          "sha256": "75f88e7393533532a7148f9b74f36654905e01e347fb4ac2b47ce229e8ce07d3",
+          "bytes": 10128704
+        },
+        "HaibeiFont.zip": {
+          "sha256": "c6c75c7bbb327b60c5c4771310b7c79347439e5f21e41ac24792cfa0502a75b6",
+          "bytes": 5282227
         }
       }
     },

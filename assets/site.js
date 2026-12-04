@@ -162,7 +162,7 @@
       const format = link.dataset.format;
       if (!face || !face[format]) return;
       link.href = fontUrl(face[format]);
-      link.download = `海贝字体-v${face.id}.${format}`;
+      link.download = format === 'ttf' ? 'HaibeiFont.ttf' : face.id === '0.6' ? 'HaibeiFont.zip' : `HaibeiFont-v${face.id}.zip`;
     });
     document.querySelectorAll('[data-file-meta]').forEach(node => {
       const face = catalog.versions.find(item => item.id === node.dataset.fileMeta);

@@ -7,9 +7,9 @@
 - `index.html`：作品柜首页。
 - `fonts/index.html`：海贝字体在线预览与下载。
 - `assets/site.css`、`assets/site.js`：本地样式与交互，无第三方运行时依赖。
-- `assets/fonts/`：两版已重命名字体、下载包、字表与来源说明。完整字体名称为“海贝字体”，CSS使用不同别名以区分版本。
+- `assets/fonts/`：两版已重命名字体、下载包、字表与来源说明。字体内部家族名称为“海贝字体”，CSS使用不同别名以区分版本。主版公开TTF命名为 `HaibeiFont.ttf`，下载包为 `HaibeiFont.zip`，ZIP内字体也为 `HaibeiFont.ttf`；保留版使用带版本的资源路径以免冲突，但下载到本地的TTF同样命名为 `HaibeiFont.ttf`。
 - `.nojekyll`：禁用 Jekyll 处理，可由 `main` 分支根目录直接发布。
-- `prepare-fonts.py`：从本地已核验的字体发布包中精确复制成品与说明，不复制制作工作档案。
+- `prepare-fonts.py`：从本地已核验的字体发布包中精确复制成品与说明，复现主版公开文件命名、ZIP内文件名以及更新后的manifest/metadata校验和；源归档保持不变，不复制制作工作档案。
 
 **仅将此目录的公开成品同步到对应仓库。** 不上传父级素材库、私人记忆、个人资料、参考图片工作档案或其他网站。网站所有本地资源采用相对路径，兼容 GitHub Pages 项目站的子路径。
 
