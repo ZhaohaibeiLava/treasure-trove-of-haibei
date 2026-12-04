@@ -70,6 +70,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .collection-count { font-family:var(--serif); font-size:30px; line-height:1.2; margin:0 }
 .collection-count>span { font-size:9px; font-family:var(--sans); letter-spacing:1.5px; color:var(--muted); margin-left:10px }
 .work-card { border:1px solid var(--line); background:var(--surface); display:grid; grid-template-columns:1fr 1fr }
+.work-card+.work-card { margin-top:24px }
+.gradient-work-art { background:linear-gradient(120deg,#dce8e9 0%,#a8b9c8 48%,#7e7e9d 100%); isolation:isolate }
+.gradient-work-art:before { content:""; position:absolute; inset:22% 19%; border:1px solid #ffffff70; z-index:-1 }
+.gradient-work-art .work-art-text { color:#294651; font-size:clamp(35px,3.5vw,49px); letter-spacing:.13em }
+.gradient-work-art .work-art-foot,.gradient-work-art .mini-label { color:#344f5d }
 .work-art { background:#e9ebe3; position:relative; display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; min-height:312px; padding:24px 28px; overflow:hidden }
 .mini-label { font-size:9px; letter-spacing:2px; color:var(--muted) }
 .work-art-text { font-size:clamp(42px,4vw,57px); letter-spacing:.16em; text-align:center; margin-left:.16em; line-height:1.7; color:#304e5a }
@@ -150,7 +155,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .brand-mark span { font-size:14px; bottom:3px }
   .brand-name { font-size:15px }
   .brand-name>span { font-size:13px }
-  .site-header nav { gap:22px }
+  .site-header nav { gap:14px }
   .site-header nav a { font-size:12px }
   .site-header nav a>span { font-size:11px }
   .hero { grid-template-columns:1fr; gap:42px; padding-top:45px; padding-bottom:58px }
@@ -203,7 +208,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .wrap { width:calc(100% - 30px) }
   .brand-name { font-size:13px }
   .brand-name>span { font-size:12px }
-  .site-header nav { gap:17px }
+  .site-header nav { gap:11px }
   .brand { gap:10px }
   .hero h1 { font-size:51px }
   .hero-chinese { font-size:44px }

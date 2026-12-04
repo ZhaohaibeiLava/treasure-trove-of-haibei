@@ -1,17 +1,21 @@
 # Treasure Trove of Haibei
 
-海贝的小作品柜，独立的 GitHub Pages 静态网站。目前收录海贝字体，页面提供在线试字、字号调整和 TTF / ZIP 下载。
+海贝的小作品柜，独立的 GitHub Pages 静态网站。目前收录海贝字体与渐变色调色板，提供在线试字、字体下载，以及可编辑、预览和导出的渐变配色。
 
 ## 目录与发布范围
 
 - `index.html`：作品柜首页。
 - `fonts/index.html`：海贝字体在线预览与下载。
+- `gradients/index.html`：渐变色调色板、色库、搭配看板与应用预览。
 - `assets/site.css`、`assets/site.js`：本地样式与交互，无第三方运行时依赖。
 - `assets/fonts/`：唯一完整字体及加载所需资源。字体内部家族名为“海贝字体”；公开下载为 `HaibeiFont.ttf` 和 `HaibeiFont.zip`，ZIP 内字体同名。
+- `assets/gradient/`：从原 TOKEN 色彩工作室复用的色彩数据、独立调色逻辑、样式与连衣裙预览资源；来源记录见该目录的 `SOURCE.md`。
 - `.nojekyll`：可由 `main` 分支根目录直接发布。
 - `prepare-fonts.py`：从已核验的源归档精确生成当前完整字体的公开资源，保持 TTF 与 ZIP 下载字节不变，更新平铺 manifest 与文件校验和。源归档不修改。
 
 **仅将此目录的公开成品同步到对应仓库。** 不上传父级素材库、私人记忆、个人资料、参考图片工作档案或其他网站。所有本地资源采用相对路径，兼容 GitHub Pages 项目站子路径。
+
+现站通过 GitHub Pages 发布，沿用已有仓库与网址；本次新增组件直接更新此站，不另建 Sites 项目。
 
 ## 本地预览
 
@@ -21,7 +25,7 @@
 python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-访问 `http://127.0.0.1:8766/` 与 `http://127.0.0.1:8766/fonts/`。需通过 HTTP 预览，直接双击 HTML 会受到浏览器本地 JSON 读取限制。
+访问 `http://127.0.0.1:8766/`、`http://127.0.0.1:8766/fonts/` 与 `http://127.0.0.1:8766/gradients/`。需通过 HTTP 预览，直接双击 HTML 会受到浏览器本地 JSON 读取限制。
 
 ## 字体资源
 
@@ -33,7 +37,15 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 按用户本项目选择，全站中文使用海贝字体，英文与数字使用 Times New Roman。标题、正文、导航、按钮与输入控件均继承同一字体栈；明确的纯英文内容使用 `lang="en"` 标记。海贝字体由唯一的 CSS `@font-face` 声明式加载，Unicode 范围限定汉字与中文标点，排除 ASCII、拉丁字母及数字；设备无需预先安装。未收录汉字继续按字体真实覆盖回退，不伪造为海贝字体。
 
-两页预加载同一个本地 WOFF，JavaScript 仅等待声明式字体加载，不重复注册字体。此项选择仅用于 Treasure Trove of Haibei，不改变其他站点或字体下载文件。
+各页预加载同一个本地 WOFF，JavaScript 仅等待声明式字体加载，不重复注册字体。此项选择仅用于 Treasure Trove of Haibei，不改变其他站点或字体下载文件。
+
+## 渐变色调色板
+
+配色数据复用自原 [TOKEN 色彩工作室](https://tokenfashion-preview.zhaohaibei-lava.workers.dev/dress/custom/) 的 `catalog/dress-palettes.json`，保留170个单色、7个色系、8种风格和44套手动渐变搭配，以及原有的色值来源、图片取样估算标记与灵感推荐规则。原 TOKEN 项目与素材保持原样，不随本站修改。
+
+调色逻辑与物件分开：两色／三色选择、自定义 HEX、反转、中间色位置与方向可用于独立色卡；连衣裙模式复用原底图、透明蒙版和纵向渐变坐标，保留照片的明暗。之后适配新物件时，需要真实的对应底图、蒙版和渐变范围，不将裙装参数直接套用到其他物件。
+
+可下载预览 PNG、复制渐变 CSS，或复制配色链接。链接只保存实际设计所需的颜色、中间位置、角度与预览模式；星座、MBTI、五行等灵感回答仅保存在本页内存，不写入链接、本地存储或网络请求。推荐是可继续编辑的配色灵感。
 
 ## 后续收录
 
@@ -41,7 +53,7 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 ## 网站地图与规范网址
 
-网站地图为 `https://zhaohaibeilava.github.io/treasure-trove-of-haibei/sitemap.xml`，只列出当前公开的首页与海贝字体页。两页的自指 canonical 与网站地图保持同样的 HTTPS 域名、项目子路径及结尾斜杠，不另列 `index.html`、下载文件或查询参数网址。
+网站地图为 `https://zhaohaibeilava.github.io/treasure-trove-of-haibei/sitemap.xml`，只列出当前公开的首页、海贝字体页与渐变色调色板页。各页的自指 canonical 与网站地图保持同样的 HTTPS 域名、项目子路径及结尾斜杠，不另列 `index.html`、下载文件或查询参数网址。
 
 新增实际公开的作品页面后，将其规范网址加入 `sitemap.xml` 并添加对应自指 canonical。`lastmod` 只在页面内容真实更新时填写实际日期，不随无关发布改动，不添加推测的 `priority` 或 `changefreq`。
 
