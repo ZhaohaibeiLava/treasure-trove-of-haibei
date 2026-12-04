@@ -31,7 +31,7 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 收录6500个汉字、20个中文标点，另含半角空格。试字区对字库外字符保持真实提示；英文、数字与常见英文标点按全站规则使用Times New Roman，不报作海贝字体缺字。来源署名、制作记录和使用说明保留在下载 ZIP 与 `assets/fonts/FONT-NOTICE.txt` 中。
 
-页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。共享CSS与渐变数据、核心逻辑使用 `?collection=colours` 缓存键，渐变页面样式与控制器使用 `?layout=pinned`，字体交互JS继续使用 `?typography=unified`；manifest 和覆盖数据以 `cache: no-cache` 读取。
+页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。共享CSS与渐变数据、核心逻辑使用 `?collection=colours` 缓存键，渐变页面样式使用 `?layout=pinned`，控制器使用 `?layout=pinned&retouch=clean`；字体交互JS继续使用 `?typography=unified`，manifest 和覆盖数据以 `cache: no-cache` 读取。
 
 ## 本项目网页排版
 
@@ -48,6 +48,8 @@ python3 -m http.server 8766 --bind 127.0.0.1
 可下载预览 PNG、复制渐变 CSS，或复制配色链接。链接只保存实际设计所需的颜色、中间位置、角度与预览模式；星座、MBTI、五行等灵感回答仅保存在本页内存，不写入链接、本地存储或网络请求。推荐是可继续编辑的配色灵感。
 
 预览栏覆盖整个选色工作区：桌面为左侧固定预览、右侧滚动编辑与色板；窄屏为顶部紧凑预览。连衣裙从原图 `y=240` 开始，底图与蒙版同步裁切，预览和PNG均不显示脸部；PNG尺寸为1024×1295，颜色位置按裁切偏移与实际缩放重新映射。原图、原蒙版和包袋导出尺寸保持原样。
+
+连衣裙左下角字样使用独立 `dress-label-retouch.png` 背景补丁移除。补丁由imagegen修补结果提取，仅覆盖原图 `[32,1456,210,44]`；预览和PNG共享此处理，原模型和上色蒙版保持逐字节原样。
 
 ## 后续收录
 

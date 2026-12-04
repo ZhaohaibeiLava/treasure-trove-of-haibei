@@ -36,7 +36,7 @@
   const initialAngle = Number(params.get('angle') ?? 90);
   let angle = Number.isFinite(initialAngle) ? Math.round(Math.max(0, Math.min(360, initialAngle))) : 90;
   const modelConfigs = {
-    dress: {label: '连衣裙', filename: 'Dress', sourcePath: 'model.jpg', maskPath: 'model-mask.png', width: 1024, height: 1535, cropTop: 240, gradientY: [238, 1465], description: '从领口到裙摆'},
+    dress: {label: '连衣裙', filename: 'Dress', sourcePath: 'model.jpg', maskPath: 'model-mask.png', retouchPath: 'dress-label-retouch.png', retouchRect: [32, 1456, 210, 44], width: 1024, height: 1535, cropTop: 240, gradientY: [238, 1465], description: '从领口到裙摆'},
     bag: {label: '包袋', filename: 'Bag', sourcePath: 'bag-model.webp', maskPath: 'bag-mask.svg', width: 900, height: 1125, gradientY: [170, 970], description: '从包身上方到底部'}
   };
   const isObjectView = kind => Object.hasOwn(modelConfigs, kind);
@@ -216,7 +216,7 @@
       img.src = new URL(path, assetBase).href;
     });
   }
-  function pixelData(baseImage, maskImage, width, config) {
+  function pixelData(baseImage, maskImage, width, config, retouchImage) {
     const cropTop = config.cropTop ?? 0;
     const sourceHeight = config.height - cropTop;
     const height = Math.round(sourceHeight * width / config.width);
@@ -225,6 +225,11 @@
     offscreen.height = height;
     const ctx = offscreen.getContext('2d', {willReadFrequently: true});
     ctx.drawImage(baseImage, 0, cropTop, config.width, sourceHeight, 0, 0, width, height);
+    if (retouchImage) {
+      const [x, y, patchWidth, patchHeight] = config.retouchRect;
+      ctx.drawImage(retouchImage, x * width / config.width, (y - cropTop) * height / sourceHeight,
+        patchWidth * width / config.width, patchHeight * height / sourceHeight);
+    }
     const base = ctx.getImageData(0, 0, width, height).data;
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(maskImage, 0, cropTop, config.width, sourceHeight, 0, 0, width, height);
@@ -242,11 +247,20 @@
       if (!(config.width > 0 && config.height > 0) || !Array.isArray(config.gradientY) || config.gradientY.length !== 2
         || config.gradientY.some(y => !Number.isFinite(y)) || config.gradientY[0] >= config.gradientY[1]) throw new Error('Preview configuration unavailable');
       if (!Number.isInteger(config.cropTop ?? 0) || (config.cropTop ?? 0) < 0 || (config.cropTop ?? 0) >= config.height) throw new Error('Preview crop unavailable');
-      return Promise.all([image(config.sourcePath), image(config.maskPath)]);
-    }).then(([base, mask]) => {
+      if (config.retouchPath) {
+        const rect = config.retouchRect;
+        if (!Array.isArray(rect) || rect.length !== 4 || rect.some(value => !Number.isInteger(value))
+          || rect[0] < 0 || rect[1] < 0 || rect[2] <= 0 || rect[3] <= 0
+          || rect[0] + rect[2] > config.width || rect[1] + rect[3] > config.height) throw new Error('Preview retouch unavailable');
+      }
+      return Promise.all([image(config.sourcePath), image(config.maskPath), config.retouchPath ? image(config.retouchPath) : null]);
+    }).then(([base, mask, retouch]) => {
       if (base.naturalWidth !== config.width || base.naturalHeight !== config.height || mask.naturalWidth !== config.width || mask.naturalHeight !== config.height) throw new Error('Unexpected preview image dimensions');
-      model.preview = pixelData(base, mask, Math.min(512, config.width), config);
-      model.full = pixelData(base, mask, config.width, config);
+      if (retouch && (retouch.naturalWidth !== config.retouchRect[2] || retouch.naturalHeight !== config.retouchRect[3])) throw new Error('Unexpected retouch image dimensions');
+      const preview = pixelData(base, mask, Math.min(512, config.width), config, retouch);
+      const full = pixelData(base, mask, config.width, config, retouch);
+      model.preview = preview;
+      model.full = full;
       if (previewKind === kind) {
         syncSelection();
         scheduleDraw();
