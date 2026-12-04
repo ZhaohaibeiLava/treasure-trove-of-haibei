@@ -25,9 +25,15 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 ## 字体资源
 
-收录6500个汉字、20个中文标点，另含半角空格。试字区准确提示未收录字符，不将设备字体回退作为本字库覆盖。来源署名、制作记录和使用说明保留在下载 ZIP 与 `assets/fonts/FONT-NOTICE.txt` 中。
+收录6500个汉字、20个中文标点，另含半角空格。试字区对字库外字符保持真实提示；英文、数字与常见英文标点按全站规则使用Times New Roman，不报作海贝字体缺字。来源署名、制作记录和使用说明保留在下载 ZIP 与 `assets/fonts/FONT-NOTICE.txt` 中。
 
-页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。CSS/JS 引用使用 `?layout=clean` 缓存键，manifest 和覆盖数据以 `cache: no-cache` 读取。
+页面不展示制作说明或额外资料区。字体通过 `HaibeiFont.woff` 加载，覆盖查询通过 `coverage.json` 完成；manifest 采用单字体平铺结构。CSS/JS 引用使用 `?typography=unified` 缓存键，manifest 和覆盖数据以 `cache: no-cache` 读取。
+
+## 本项目网页排版
+
+按用户本项目选择，全站中文使用海贝字体，英文与数字使用 Times New Roman。标题、正文、导航、按钮与输入控件均继承同一字体栈；明确的纯英文内容使用 `lang="en"` 标记。海贝字体由唯一的 CSS `@font-face` 声明式加载，Unicode 范围限定汉字与中文标点，排除 ASCII、拉丁字母及数字；设备无需预先安装。未收录汉字继续按字体真实覆盖回退，不伪造为海贝字体。
+
+两页预加载同一个本地 WOFF，JavaScript 仅等待声明式字体加载，不重复注册字体。此项选择仅用于 Treasure Trove of Haibei，不改变其他站点或字体下载文件。
 
 ## 后续收录
 
