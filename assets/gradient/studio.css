@@ -4,30 +4,33 @@
 .gradient-title h1 { font-size:42px; font-weight:400; letter-spacing:4px; line-height:1.4; margin:0 0 9px }
 .gradient-title p:not(.eyebrow) { color:var(--muted); font-size:14px; letter-spacing:1px; margin:0 }
 .gradient-title>.text-link { margin-bottom:5px }
-.gradient-workspace { display:grid; grid-template-columns:1.08fr 1fr; border:1px solid var(--line); background:var(--surface) }
-.gradient-preview-panel { padding:26px; border-right:1px solid var(--line); min-width:0 }
-.gradient-preview-heading { display:flex; flex-direction:column; align-items:stretch; gap:12px; margin-bottom:20px }
+.gradient-workspace { display:grid; grid-template-columns:minmax(300px,.72fr) minmax(0,1.28fr); gap:28px; align-items:start; position:relative }
+.gradient-controls-column { min-width:0 }
+.gradient-controls-column :is(section,details,[id]) { scroll-margin-top:24px }
+.gradient-preview-panel { position:sticky; top:16px; align-self:start; padding:18px; min-width:0; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; border:1px solid var(--line); background:var(--surface) }
+.gradient-preview-heading { display:flex; flex-direction:column; align-items:stretch; gap:7px; margin-bottom:14px }
 .gradient-preview-heading .eyebrow { margin:0; font-size:9px; letter-spacing:1.7px }
 .gradient-view-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid var(--line); gap:0 }
-.gradient-view-switch button { border:0; background:transparent; color:var(--muted); padding:8px 4px; min-height:39px; font-size:12px; position:relative; white-space:nowrap }
+.gradient-view-switch button { border:0; background:transparent; color:var(--muted); padding:6px 4px; min-height:34px; font-size:12px; position:relative; white-space:nowrap }
 .gradient-view-switch button>span { font-size:11px; margin-left:4px }
 .gradient-view-switch button[aria-pressed=true] { color:var(--ink) }
 .gradient-view-switch button[aria-pressed=true]:after { content:""; height:1px; background:var(--blue); position:absolute; bottom:-1px; left:0; right:0 }
 .gradient-figure { margin:0 }
-.gradient-stage { display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; background:#f2f0e9; overflow:hidden; border:1px solid #e2e2da }
+.gradient-stage { display:flex; align-items:center; justify-content:center; width:100%; height:clamp(190px,calc(100vh - 330px),500px); height:clamp(190px,calc(100dvh - 330px),500px); background:#f2f0e9; overflow:hidden; border:1px solid #e2e2da }
 .gradient-stage canvas { display:block; width:100%; height:100%; object-fit:contain }
-.gradient-stage[data-preview-kind=bag] { aspect-ratio:1/1; background:#ede9e1 }
-.gradient-stage[data-preview-kind=dress] { aspect-ratio:4/5; background:#e8e3da }
-.gradient-figure figcaption { margin:22px 0 24px }
-.gradient-figure h2 { font-weight:400; font-size:27px; letter-spacing:2px; line-height:1.4; margin:0 0 7px }
-.gradient-figure figcaption p { font-size:12px; color:var(--muted); margin:0; overflow-wrap:anywhere }
+.gradient-stage[data-preview-kind=bag] { background:#ede9e1 }
+.gradient-stage[data-preview-kind=dress] { background:#e8e3da }
+.gradient-figure figcaption { margin:12px 0 14px }
+.gradient-figure h2 { font-weight:400; font-size:23px; letter-spacing:2px; line-height:1.35; margin:0 0 5px }
+.gradient-figure figcaption p { font-size:11px; color:var(--muted); margin:0; line-height:1.7; overflow-wrap:anywhere }
+.gradient-preview-tools { min-width:0 }
 .gradient-export-actions { display:flex; flex-wrap:wrap; gap:10px }
-.gradient-export-actions .button { flex:1; gap:12px; min-width:120px }
-.gradient-status { font-size:11px; color:var(--muted); margin:14px 0 0; line-height:1.8; min-height:2em; overflow-wrap:anywhere }
+.gradient-export-actions .button { flex:1; gap:9px; min-width:100px; min-height:38px; padding:7px 12px }
+.gradient-status { font-size:10px; color:var(--muted); margin:10px 0 0; line-height:1.7; min-height:1.7em; overflow-wrap:anywhere }
 .gradient-share-field { margin-top:15px }
 .gradient-share-field label { display:block; color:var(--muted); font-size:11px; margin-bottom:5px }
 .gradient-share-field input { width:100%; border:1px solid var(--line); background:transparent; padding:8px; font-size:12px }
-.gradient-compose-panel { padding:28px 30px; min-width:0 }
+.gradient-compose-panel { padding:28px 30px; min-width:0; border:1px solid var(--line); background:var(--surface) }
 .gradient-compose-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px }
 .gradient-compose-heading .eyebrow { font-size:9px; margin-bottom:10px }
 .gradient-compose-heading h2 { font-weight:400; font-size:25px; line-height:1.4; margin:0; letter-spacing:1px }
@@ -65,11 +68,12 @@
 .gradient-css-details summary { cursor:pointer; font-size:11px; color:var(--muted); list-style-position:inside }
 .gradient-css-details summary>span { float:right; font-size:12px }
 .gradient-css-details textarea { resize:vertical; width:100%; display:block; border:1px solid var(--line); background:#f5f5ef; padding:10px; font-size:13px; line-height:1.6; margin:13px 0 10px; overflow-wrap:anywhere }
-.gradient-section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:27px }
+.gradient-section-heading { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin-bottom:23px }
 .gradient-section-heading .eyebrow { margin-bottom:10px; font-size:9px }
 .gradient-section-heading h2 { font-size:29px; font-weight:400; letter-spacing:2px; line-height:1.4; margin:0 }
-.gradient-section-heading>p { font-size:12px; color:var(--muted); text-align:right; margin:0; max-width:26em; line-height:1.9 }
-.gradient-library { padding-top:62px; padding-bottom:45px; border-bottom:1px solid var(--line) }
+.gradient-section-heading>p { font-size:12px; color:var(--muted); margin:0; max-width:42em; line-height:1.9 }
+.gradient-section-heading>p br { display:none }
+.gradient-library { padding-top:38px; padding-bottom:35px; border-bottom:1px solid var(--line) }
 .gradient-filters { display:flex; flex-wrap:wrap; gap:8px }
 .gradient-filter { border:1px solid var(--line); border-radius:30px; color:var(--muted); background:transparent; padding:6px 15px; min-height:35px; font-size:12px }
 .gradient-filter:hover { border-color:var(--blue); color:var(--blue) }
@@ -79,9 +83,9 @@
 .gradient-main select { max-width:100%; border:1px solid var(--line); border-radius:0; background:var(--surface); padding:8px 30px 8px 10px; font:inherit; color:var(--ink); min-height:38px }
 .gradient-main select:focus-visible { outline:2px solid var(--blue); outline-offset:3px }
 .gradient-search-label { margin-left:auto }
-.gradient-search-label input { min-height:38px; width:175px; padding:7px 11px; font-size:12px; border:1px solid var(--line); background:var(--surface); border-radius:0 }
+.gradient-search-label input { min-height:38px; width:155px; padding:7px 11px; font-size:12px; border:1px solid var(--line); background:var(--surface); border-radius:0 }
 .gradient-library-toolbar>p { font-size:11px; color:var(--muted); min-width:74px; text-align:right; margin:0 }
-.gradient-colours { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px }
+.gradient-colours { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px }
 .gradient-family-heading { grid-column:1/-1; font-size:16px; font-weight:400; letter-spacing:1px; display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin:21px 0 3px }
 .gradient-family-heading:first-child { margin-top:0 }
 .gradient-family-heading small { font-weight:400; color:var(--muted); font-size:10px; letter-spacing:.5px }
@@ -93,13 +97,14 @@
 .gradient-colour[aria-pressed=true] { border-color:var(--blue); background:#eaf0f1; box-shadow:inset 0 -2px var(--blue) }
 .gradient-small-note { font-size:10px; color:var(--muted); line-height:1.9; margin:20px 0 0 }
 .gradient-palette-library { padding-top:43px; padding-bottom:45px }
-.gradient-preset-toolbar { display:flex; gap:20px; align-items:flex-start; justify-content:space-between }
+.gradient-preset-toolbar { display:flex; flex-direction:column; gap:15px; align-items:stretch }
 .gradient-preset-toolbar .gradient-filters { flex:1 }
+.gradient-preset-family-label { align-self:flex-end }
 .gradient-preset-family-label select { font-size:12px; min-width:116px }
 .gradient-board-meta { display:flex; justify-content:space-between; align-items:center; margin-top:25px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:10px }
 .gradient-board-meta>span { font-size:9px; letter-spacing:1.8px }
 .gradient-board-meta p { margin:0 }
-.gradient-presets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
+.gradient-presets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
 .gradient-presets>.gradient-family-heading { margin:30px 0 2px; padding-bottom:10px; border-bottom:1px solid var(--line) }
 .gradient-preset { display:flex; flex-direction:column; border:1px solid var(--line); padding:0 0 15px; text-align:left; min-width:0; color:var(--ink); background:var(--surface); position:relative }
 .gradient-preset-art { width:100%; aspect-ratio:1.9; display:block; margin-bottom:15px }
@@ -145,15 +150,39 @@
 .gradient-source p { font-size:10px; margin:3px 0 8px }
 [hidden] { display:none!important }
 @media(max-width:1000px) {
-  .gradient-workspace { grid-template-columns:1fr 1fr }
-  .gradient-preview-panel { padding:22px }
+  .gradient-workspace { gap:22px }
+  .gradient-preview-panel { padding:15px }
   .gradient-compose-panel { padding:25px 23px }
   .gradient-preview-heading { gap:10px }
   .gradient-compose-heading h2 { font-size:22px }
-  .gradient-colours { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .gradient-colours { grid-template-columns:repeat(4,minmax(0,1fr)) }
   .gradient-presets { gap:12px }
   .gradient-preset-name { font-size:16px; padding-inline:12px }
   .gradient-preset-meta { padding-inline:12px }
+}
+@media(max-width:900px) {
+  .gradient-workspace { display:block }
+  .gradient-controls-column { margin-top:25px }
+  .gradient-controls-column :is(section,details,button,input,select,summary,a,[id]) { scroll-margin-top:305px }
+  .gradient-preview-panel { top:8px; z-index:5; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(100px,1fr); gap:8px 14px; padding:10px 12px; max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); box-shadow:0 8px 18px #263c4910 }
+  .gradient-preview-heading { grid-column:1/-1; margin:0; gap:0 }
+  .gradient-preview-heading .eyebrow { display:none }
+  .gradient-view-switch button { min-height:32px; font-size:11px; padding:5px 2px }
+  .gradient-view-switch button>span { font-size:10px; margin-left:3px }
+  .gradient-figure { min-width:0; max-width:260px; width:100%; justify-self:center }
+  .gradient-stage { height:clamp(145px,22vh,180px); height:clamp(145px,22dvh,180px) }
+  .gradient-figure figcaption { margin:6px 0 0 }
+  .gradient-figure h2 { font-size:18px; line-height:1.3; letter-spacing:1px; margin-bottom:3px }
+  .gradient-figure figcaption p { font-size:9px; line-height:1.45 }
+  .gradient-preview-tools { align-self:start; min-width:0 }
+  .gradient-export-actions { flex-direction:column; gap:7px }
+  .gradient-export-actions .button { flex:none; min-width:0; width:100%; min-height:33px; padding:6px 7px; font-size:10px; gap:7px }
+  .gradient-status { font-size:9px; line-height:1.6; margin-top:10px; min-height:0 }
+  .gradient-share-field { margin-top:9px }
+  .gradient-share-field label { font-size:9px; margin-bottom:3px }
+  .gradient-share-field input { font-size:10px; padding:5px }
+  .gradient-colours { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .gradient-presets { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
 @media(max-width:760px) {
   .gradient-main { padding-top:36px; padding-bottom:34px }
@@ -162,16 +191,10 @@
   .gradient-title .eyebrow { font-size:8px; margin-bottom:11px }
   .gradient-title p:not(.eyebrow) { font-size:12px }
   .gradient-title>.text-link { font-size:11px; min-height:31px }
-  .gradient-workspace { grid-template-columns:1fr }
-  .gradient-preview-panel { border-right:0; border-bottom:1px solid var(--line); padding:20px }
-  .gradient-preview-heading { margin-bottom:17px }
-  .gradient-preview-heading .eyebrow { font-size:8px; letter-spacing:1.1px }
+  .gradient-controls-column { margin-top:22px }
   .gradient-view-switch { gap:0 }
   .gradient-view-switch button { font-size:11px }
   .gradient-view-switch button>span { font-size:10px }
-  .gradient-figure figcaption { margin:17px 0 18px }
-  .gradient-figure h2 { font-size:24px }
-  .gradient-figure figcaption p { font-size:11px }
   .gradient-compose-panel { padding:23px 20px }
   .gradient-compose-heading { margin-bottom:20px }
   .gradient-compose-heading h2 { font-size:24px }
@@ -228,10 +251,20 @@
 }
 @media(max-width:370px) {
   .gradient-title h1 { font-size:29px }
-  .gradient-preview-panel,.gradient-compose-panel { padding-inline:15px }
+  .gradient-preview-panel { padding-inline:10px; gap:8px 10px }
+  .gradient-compose-panel { padding-inline:15px }
   .gradient-colours { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .gradient-compose-heading h2 { font-size:22px }
   .gradient-stop-hex { font-size:11px }
-  .gradient-preview-heading .eyebrow { font-size:7px; letter-spacing:.7px }
   .gradient-view-switch { gap:0 }
+}
+@media(max-width:900px) and (max-height:560px) {
+  .gradient-preview-panel { top:4px; padding:8px 10px; gap:6px 12px; max-height:calc(100vh - 8px); max-height:calc(100dvh - 8px) }
+  .gradient-stage { height:110px }
+  .gradient-view-switch button { min-height:28px; padding-block:3px }
+  .gradient-figure h2 { font-size:15px }
+  .gradient-figure figcaption p { display:none }
+  .gradient-export-actions .button { min-height:29px; padding-block:4px }
+  .gradient-status { font-size:8px; line-height:1.45; margin-top:6px }
+  .gradient-controls-column :is(section,details,button,input,select,summary,a,[id]) { scroll-margin-top:200px }
 }

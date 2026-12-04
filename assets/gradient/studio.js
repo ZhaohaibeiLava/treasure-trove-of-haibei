@@ -36,7 +36,7 @@
   const initialAngle = Number(params.get('angle') ?? 90);
   let angle = Number.isFinite(initialAngle) ? Math.round(Math.max(0, Math.min(360, initialAngle))) : 90;
   const modelConfigs = {
-    dress: {label: '连衣裙', filename: 'Dress', sourcePath: 'model.jpg', maskPath: 'model-mask.png', width: 1024, height: 1535, gradientY: [238, 1465], description: '从领口到裙摆'},
+    dress: {label: '连衣裙', filename: 'Dress', sourcePath: 'model.jpg', maskPath: 'model-mask.png', width: 1024, height: 1535, cropTop: 240, gradientY: [238, 1465], description: '从领口到裙摆'},
     bag: {label: '包袋', filename: 'Bag', sourcePath: 'bag-model.webp', maskPath: 'bag-mask.svg', width: 900, height: 1125, gradientY: [170, 970], description: '从包身上方到底部'}
   };
   const isObjectView = kind => Object.hasOwn(modelConfigs, kind);
@@ -193,7 +193,7 @@
         return;
       }
       canvas.width = 512;
-      canvas.height = model?.config.width ? Math.round(512 * model.config.height / model.config.width) : 512;
+      canvas.height = model?.config.width ? Math.round(512 * (model.config.height - (model.config.cropTop ?? 0)) / model.config.width) : 512;
       context.fillStyle = '#EFEFE8';
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.fillStyle = '#64737B';
@@ -217,17 +217,19 @@
     });
   }
   function pixelData(baseImage, maskImage, width, config) {
-    const height = Math.round(baseImage.naturalHeight * width / baseImage.naturalWidth);
+    const cropTop = config.cropTop ?? 0;
+    const sourceHeight = config.height - cropTop;
+    const height = Math.round(sourceHeight * width / config.width);
     const offscreen = document.createElement('canvas');
     offscreen.width = width;
     offscreen.height = height;
     const ctx = offscreen.getContext('2d', {willReadFrequently: true});
-    ctx.drawImage(baseImage, 0, 0, width, height);
+    ctx.drawImage(baseImage, 0, cropTop, config.width, sourceHeight, 0, 0, width, height);
     const base = ctx.getImageData(0, 0, width, height).data;
     ctx.clearRect(0, 0, width, height);
-    ctx.drawImage(maskImage, 0, 0, width, height);
+    ctx.drawImage(maskImage, 0, cropTop, config.width, sourceHeight, 0, 0, width, height);
     const mask = ctx.getImageData(0, 0, width, height).data;
-    return {base, mask, width, height, range: config.gradientY.map(y => y * height / config.height)};
+    return {base, mask, width, height, range: config.gradientY.map(y => (y - cropTop) * height / sourceHeight)};
   }
   async function ensureModel(kind) {
     const model = models.get(kind);
@@ -239,6 +241,7 @@
     model.promise = Promise.resolve().then(() => {
       if (!(config.width > 0 && config.height > 0) || !Array.isArray(config.gradientY) || config.gradientY.length !== 2
         || config.gradientY.some(y => !Number.isFinite(y)) || config.gradientY[0] >= config.gradientY[1]) throw new Error('Preview configuration unavailable');
+      if (!Number.isInteger(config.cropTop ?? 0) || (config.cropTop ?? 0) < 0 || (config.cropTop ?? 0) >= config.height) throw new Error('Preview crop unavailable');
       return Promise.all([image(config.sourcePath), image(config.maskPath)]);
     }).then(([base, mask]) => {
       if (base.naturalWidth !== config.width || base.naturalHeight !== config.height || mask.naturalWidth !== config.width || mask.naturalHeight !== config.height) throw new Error('Unexpected preview image dimensions');
